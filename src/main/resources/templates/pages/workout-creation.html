@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layouts/layout}">
+      layout:decorate="~{layouts/layout}"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <title>Create Workout</title>
 </head>
@@ -34,9 +35,12 @@
                             <!-- Exercise Name -->
                             <div class="mb-3">
                                 <label class="form-label">Exercise Name</label>
-                                <input type="text"
+                                
+                                <input class="form-control" th:name="${_csrf.exerciseName}" th:value="${_csrf.token}"/>
+
+                                <!--<input type="text"
                                        class="form-control"
-                                       th:field="*{exerciseName}">
+                                       th:field="*{exerciseName}">-->
                                 <div class="text-danger small"
                                      th:errors="*{exerciseName}"></div>
                             </div>
@@ -44,9 +48,11 @@
                             <!-- Muscle Group -->
                             <div class="mb-3">
                                 <label class="form-label">Muscle Group</label>
-                                <input type="text"
+                                      <input class="form-control" th:name="${_csrf.muscleGroup}" th:value="${_csrf.token}"/>
+
+                                <!--<input type="text"
                                        class="form-control"
-                                       th:field="*{muscleGroup}">
+                                       th:field="*{muscleGroup}">-->
                                 <div class="text-danger small"
                                      th:errors="*{muscleGroup}"></div>
                             </div>
@@ -56,9 +62,10 @@
                                 <!-- Sets -->
                                 <div class="col-md-4 mb-3">
                                     <label class="form-label">Sets</label>
-                                    <input type="number"
+                                          <input class="form-control" type="number" min="1" th:name="${_csrf.sets}" min="1" th:field="*{sets}" th:value="${_csrf.token}"/>
+                                    <!--<input type="number"
                                            class="form-control"
-                                           th:field="*{sets}">
+                                           th:field="*{sets}">-->
                                     <div class="text-danger small"
                                          th:errors="*{sets}"></div>
                                 </div>
@@ -66,9 +73,10 @@
                                 <!-- Reps -->
                                 <div class="col-md-4 mb-3">
                                     <label class="form-label">Reps</label>
-                                    <input type="number"
+                                          <input class="form-control" type="number" min="1" th:name="${_csrf.reps}" th:value="${_csrf.token}"/>
+									<!--<input type="number"
                                            class="form-control"
-                                           th:field="*{reps}">
+                                           th:field="*{reps}">-->
                                     <div class="text-danger small"
                                          th:errors="*{reps}"></div>
                                 </div>
@@ -76,10 +84,11 @@
                                 <!-- Weight -->
                                 <div class="col-md-4 mb-3">
                                     <label class="form-label">Weight&nbsp;(lbs)</label>
-                                    <input type="number"
+                                          <input class="form-control" type="number" min="0" step="1" th:name="${_csrf.weight}" th:value="${_csrf.token}"/>
+                                    <!--<input type="number"
                                            step="0.1"
                                            class="form-control"
-                                           th:field="*{weight}">
+                                           th:field="*{weight}">-->
                                     <div class="text-danger small"
                                          th:errors="*{weight}"></div>
                                 </div>
