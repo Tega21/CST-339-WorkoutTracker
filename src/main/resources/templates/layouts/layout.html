@@ -24,12 +24,14 @@
 
     <div class="navbar-nav ms-auto">
       <!-- Show when NOT logged in -->
-      <a class="nav-link" th:href="@{/login}" th:if="${session.loggedIn == null or session.loggedIn == false}">Login</a>
-      <a class="nav-link" th:href="@{/register}" th:if="${session.loggedIn == null or session.loggedIn == false}">Register</a>
+      <a class="nav-link" th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>
+      <a class="nav-link" th:href="@{/register}" sec:authorize="!isAuthenticated()">Register</a>
 
-
-      <a class="nav-link" th:href="@{/dashboard}" th:if="${session.loggedIn == true}">Dashboard</a>
-      <a class="nav-link" th:href="@{/logout}" th:if="${session.loggedIn == true}">Logout</a>
+      <!-- Show when logged in -->
+      <a class="nav-link" th:href="@{/dashboard}" sec:authorize="isAuthenticated()">Dashboard</a>
+      <form th:action="@{/logout}" method="post" style="display: inline;">
+        <button type="submit" class="nav-link btn btn-link" sec:authorize="isAuthenticated()">Logout</button>
+      </form>
     </div>
   </div>
 </nav>

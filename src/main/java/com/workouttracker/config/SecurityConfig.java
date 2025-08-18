@@ -12,7 +12,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+
 
 /**
  * Spring Security configuration class for Workout Tracker application.
@@ -79,37 +79,38 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                // Configure authorization rules
+                // ⭐ Make sure Security uses your BCrypt + CustomUserDetailsService
+                .authenticationProvider(authenticationProvider())
+
                 .authorizeHttpRequests(authz -> authz
-                        // Public pages - no authentication required
                         .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/images/**").permitAll()
-                        // All other pages require authentication
                         .anyRequest().authenticated()
                 )
-                // Configure form-based login
                 .formLogin(form -> form
-                        .loginPage("/login")                    // Custom login page URL
-                        .loginProcessingUrl("/login")           // URL to process login form POST
-                        .defaultSuccessUrl("/dashboard", true)  // Redirect after successful login
-                        .failureUrl("/login?error=true")        // Redirect on login failure
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
+                        // ⭐ Match the actual field names in your login.html
+                        .usernameParameter("username")
+                        .passwordParameter("password")
+                        // ⭐ Avoid the dashboard loop; send to a real secured page you have
+                        .defaultSuccessUrl("/workouts", true)
+                        .failureUrl("/login?error=true")
                         .permitAll()
                 )
-                // Configure logout
                 .logout(logout -> logout
-                        .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
-                        .logoutSuccessUrl("/")                  // Redirect after logout
-                        .invalidateHttpSession(true)            // Clear session
-                        .deleteCookies("JSESSIONID")            // Delete session cookie
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
                         .permitAll()
                 )
-                // Configure session management
+
                 .sessionManagement(session -> session
-                        .maximumSessions(1)                     // Only one session per user
-                        .expiredUrl("/login?expired=true")      // Redirect if session expires
+                        .maximumSessions(1)
+                        .expiredUrl("/login?expired=true")
                 )
-                // Enable CSRF protection (default in Spring Security)
                 .csrf(csrf -> csrf
-                        .ignoringRequestMatchers("/h2-console/**") // Ignore for H2 console if used
+                        .ignoringRequestMatchers("/h2-console/**")
                 );
 
         return http.build();

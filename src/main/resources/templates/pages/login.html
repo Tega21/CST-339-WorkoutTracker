@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layouts/layout}"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+      layout:decorate="~{layouts/layout}">
 <head>
     <title>Login</title>
 </head>
@@ -15,31 +14,23 @@
                     <h3>Sign In</h3>
                 </div>
                 <div class="card-body">
-
-                    <!-- Demo credentials info -->
                     <div class="alert alert-info">
                         <small><strong>Demo:</strong> username: demo, password: password123</small>
                     </div>
 
-                    <form th:action="@{/login}" method="post" th:object="${loginPrincipal}">
+                    <!-- Spring Security default form -->
+                    <form th:action="@{/login}" method="post">
                         <div class="mb-3">
                             <label for="username" class="form-label">Username</label>
-                            <input type="text" class="form-control"
-                                   th:classappend="${#fields.hasErrors('username')} ? 'is-invalid' : ''"
-                                   th:field="*{username}">
-                            <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}"
-                                 th:errors="*{username}"></div>
+                            <input type="text" class="form-control" name="username" required>
                         </div>
 
                         <div class="mb-3">
                             <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control"
-                                   th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
-                                   th:field="*{password}">
-                            <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}"
-                                 th:errors="*{password}"></div>
+                            <input type="password" class="form-control" name="password" required>
                         </div>
 
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
                         <button type="submit" class="btn btn-primary">Sign In</button>
                     </form>
 
