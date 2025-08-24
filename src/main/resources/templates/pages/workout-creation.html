@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Create Workout</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Add New Workout</h4>
+                    </div>
+                    <div class="card-body">
+
+                        <!-- IMPORTANT: bind to 'workout', not 'user' -->
+                        <form th:action="@{/workouts/create}" th:object="${workout}" method="post">
+                            <!-- one CSRF hidden field -->
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                            <div class="mb-3">
+                                <label class="form-label">Exercise Name</label>
+                                <input type="text" class="form-control"
+                                       th:classappend="${#fields.hasErrors('exerciseName')}? ' is-invalid'"
+                                       th:field="*{exerciseName}">
+                                <div class="invalid-feedback" th:errors="*{exerciseName}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Muscle Group</label>
+                                <input type="text" class="form-control"
+                                       th:classappend="${#fields.hasErrors('muscleGroup')}? ' is-invalid'"
+                                       th:field="*{muscleGroup}">
+                                <div class="invalid-feedback" th:errors="*{muscleGroup}"></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Sets</label>
+                                    <input type="number" min="1" class="form-control"
+                                           th:classappend="${#fields.hasErrors('sets')}? ' is-invalid'"
+                                           th:field="*{sets}">
+                                    <div class="invalid-feedback" th:errors="*{sets}"></div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Reps</label>
+                                    <input type="number" min="1" class="form-control"
+                                           th:classappend="${#fields.hasErrors('reps')}? ' is-invalid'"
+                                           th:field="*{reps}">
+                                    <div class="invalid-feedback" th:errors="*{reps}"></div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Weight (lbs)</label>
+                                    <input type="number" min="0" step="1" class="form-control"
+                                           th:classappend="${#fields.hasErrors('weight')}? ' is-invalid'"
+                                           th:field="*{weight}">
+                                    <div class="invalid-feedback" th:errors="*{weight}"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Notes (optional)</label>
+                                <textarea rows="3" class="form-control"
+                                          th:classappend="${#fields.hasErrors('notes')}? ' is-invalid'"
+                                          th:field="*{notes}"></textarea>
+                                <div class="invalid-feedback" th:errors="*{notes}"></div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="submit" class="btn btn-success me-md-2">Save Workout</button>
+                                <a th:href="@{/workouts}" class="btn btn-outline-secondary">Cancel</a>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
