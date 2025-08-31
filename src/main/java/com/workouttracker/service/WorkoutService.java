@@ -39,8 +39,22 @@ public class WorkoutService implements WorkoutBusinessServiceInterface {
         System.out.println("Workout saved to database: " + workout.getExerciseName());
         return true;
     }
-    
-    
+
+    /**
+     *Deletes a workout record by its unique identifier.
+     * This method attempts to locate the workout in the repository
+     *
+     * @param id the unique identifier of the workout to
+     *           be deleted.
+     *
+     * @param session the active HttpSession included to
+     *                support session-specific
+     *                operations if needed
+     *
+     * @return true if workout was deleted successfully
+     *          false if workout ddoes not exist or an
+     *          exception occurs during deletion
+     */
     public boolean deleteWorkout(Long id, HttpSession session) {
     	try {
     		Optional<Workout> workout = workoutRepository.findById(id);
@@ -85,6 +99,15 @@ public class WorkoutService implements WorkoutBusinessServiceInterface {
                 .orElse(null);
     }
 
+    /**
+     * Updates an existing workout record for a specific user
+     * @param updated the workout object containing the updated
+     *                workout details.
+     *
+     * @param userId the unique identifier of the user who owns
+     *               the workout. makes sure users can only update
+     *               their own records.
+     */
     public void updateWorkout(Workout updated, Long userId) {
         Workout existing = findByIdForUser(updated.getId(), userId);
         if (existing == null) return;

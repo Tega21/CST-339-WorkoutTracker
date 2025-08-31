@@ -23,19 +23,21 @@ public class UserService implements UserBusinessServiceInterface {
 
     @Override
     public boolean registerUser(User user) {
+        // Check if username already exists in the database
         if (userRepository.findByUsername(user.getUsername()) != null) {
             throw new RuntimeException("Username already exists");
         }
-
+        // Check if email already exists in the database
         if (userRepository.findByEmail(user.getEmail()) != null) {
             throw new RuntimeException("Email already exists");
         }
 
-        // ENCODE THE PASSWORD BEFORE SAVING!
+        // Encode the password before saving the user to the database
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
+        // Save the new user record in the databas
         userRepository.save(user);
         System.out.println("User registered in database: " + user.getUsername());
-        return true;
+        return true; // Return true if registration succeeded
     }
 }

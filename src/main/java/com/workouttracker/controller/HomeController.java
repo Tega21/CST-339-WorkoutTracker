@@ -27,7 +27,11 @@ public class HomeController {
     public String index() {
         return "pages/index";
     }
-
+    /**
+     * Displays the user's dashboard page.
+     *
+     * @return the dashboard template
+     */
 
     @GetMapping("/dashboard")
     public String dashboard() {

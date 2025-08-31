@@ -14,8 +14,8 @@ import java.util.Collections;
  *
  * CST-339 Dinesh Gudibandi
  * @author Brandon Ortega
- * @version 1.0
- * @since Milestone 6
+ * @version 8.0
+ * @since Milestone 8
  */
 public class CustomUserDetails implements UserDetails {
 

@@ -22,7 +22,13 @@ public class WorkoutController {
     @Autowired
     private UserRepository userRepository; // must have a findByUsername(String) that returns your User entity
 
-    /** Helper: resolve current user's DB id from principal username */
+    // /** Helper: resolve current user's DB id from principal username */
+
+    /**
+     *
+     * @param principal
+     * @return
+     */
     private Long currentUserId(Principal principal) {
         if (principal == null) return null;
         var user = userRepository.findByUsername(principal.getName());
@@ -39,7 +45,7 @@ public class WorkoutController {
         model.addAttribute("workouts", concrete.getUserWorkouts(userId));
         return "pages/workout-list";
     }
-
+    //Showing form for creating a new workout.
     @GetMapping("/create")
     public String showCreateForm(Model model, Principal principal) {
         Long userId = currentUserId(principal);
@@ -48,7 +54,7 @@ public class WorkoutController {
         model.addAttribute("workout", new Workout());
         return "pages/workout-creation";
     }
-
+    //Method that creates workout from information entered by user.
     @PostMapping("/create")
     public String createWorkout(@Valid @ModelAttribute("workout") Workout workout,
                                 BindingResult result,
@@ -63,7 +69,7 @@ public class WorkoutController {
         workoutService.createWorkout(workout);
         return "redirect:/workouts";
     }
-
+    //Show form for editing an existing workout
     @GetMapping("/{id}/edit")
     public String showEditForm(@PathVariable Long id, Model model, Principal principal) {
         Long userId = currentUserId(principal);
@@ -74,7 +80,7 @@ public class WorkoutController {
         model.addAttribute("workout", w);
         return "pages/workout-edit";
     }
-
+    //Method for editing an existing workout
     @PostMapping("/{id}/edit")
     public String updateWorkout(@PathVariable("id") Long id,
                                 @Valid @ModelAttribute("workout") Workout workout,
@@ -94,7 +100,7 @@ public class WorkoutController {
         workoutService.updateWorkout(workout, userId);
         return "redirect:/workouts";
     }
-
+    //Method for deleting workout
     @PostMapping("/{id}/delete")
     public String deleteWorkout(@PathVariable("id") Long id, Principal principal) {
         Long userId = currentUserId(principal);

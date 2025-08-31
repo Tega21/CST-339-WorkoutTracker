@@ -8,5 +8,7 @@ import java.util.Optional;
 
 @Repository
 public interface WorkoutRepository extends CrudRepository<Workout, Long> {
+
+    // Custom query method: retrieves all workouts that belong to a specific user
     List<Workout> findByUserId(Long userId);
 }

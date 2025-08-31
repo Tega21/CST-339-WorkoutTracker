@@ -7,7 +7,11 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class LoginController {
-
+    /**
+     * Displays the login page.
+     *
+     * @return the login page template
+     */
     @GetMapping("/login")
     public String showLogin(Model model,
                             @RequestParam(value = "error", required = false) String error,

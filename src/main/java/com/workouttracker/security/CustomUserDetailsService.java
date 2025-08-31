@@ -14,8 +14,8 @@ import org.springframework.stereotype.Service;
  *
  * CST-339 Dinesh Gudibandi
  * @author Brandon Ortega
- * @version 1.0
- * @since Milestone 6
+ * @version 8.0
+ * @since Milestone 8
  */
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
